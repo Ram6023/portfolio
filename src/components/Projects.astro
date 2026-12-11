@@ -10,11 +10,11 @@ const { ProjectsList } = await ProjectInfo;
 
 <section
     id="projects"
-    class="w-full min-h-screen px-6 py-4 pt-14 bg-background"
+    class="w-full min-h-screen px-4 sm:px-6 py-4 pt-14 bg-background"
 >
-    <SectionTitle title="My Projects" color="secondary">
+    <SectionTitle title="MY WORKS" color="secondary">
         <div
-            class="Fade_Up relative w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:px-12 pb-6"
+            class="Fade_Up relative w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:px-12 pb-6"
         >
             {
                 ProjectsList?.map((project, index) => {
@@ -53,18 +53,20 @@ const { ProjectsList } = await ProjectInfo;
                                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-500" />
                                     
                                     {/* Logo with reveal animation */}
-                                    <div class="absolute left-4 bottom-4 transform transition-all duration-500 group-hover:translate-y-[-8px] group-hover:scale-110">
-                                        <div class="p-2 rounded-xl bg-black/40 backdrop-blur-md border border-white/10 shadow-2xl">
-                                            <Image
-                                                src={project.Logo}
-                                                alt={`Project_Logo_${project.Name}`}
-                                                width={project.LogoSize}
-                                                height={project.LogoSize}
-                                                loading="lazy"
-                                                class="drop-shadow-lg"
-                                            />
+                                    {project.Logo && (
+                                        <div class="absolute left-4 bottom-4 transform transition-all duration-500 group-hover:translate-y-[-8px] group-hover:scale-110">
+                                            <div class="p-2 rounded-xl bg-black/40 backdrop-blur-md border border-white/10 shadow-2xl">
+                                                <Image
+                                                    src={project.Logo}
+                                                    alt={`Project_Logo_${project.Name}`}
+                                                    width={project.LogoSize}
+                                                    height={project.LogoSize}
+                                                    loading="lazy"
+                                                    class="drop-shadow-lg"
+                                                />
+                                            </div>
                                         </div>
-                                    </div>
+                                    )}
                                     
                                     {/* View Project overlay */}
                                     <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500">
@@ -122,30 +124,48 @@ const { ProjectsList } = await ProjectInfo;
                                         {project.ShortDesc}
                                     </p>
                                     
-                                    {/* Tech stack with staggered reveal */}
-                                    <div class="flex items-center gap-2 mt-4 pt-4 border-t border-white/5">
-                                        <div class="flex items-center -space-x-1">
-                                            {project.Tech.slice(0, 5).map((tech, techIndex) => (
-                                                <div 
-                                                    class="tech-icon relative w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center transform transition-all duration-300 hover:scale-125 hover:z-10 hover:bg-white/10"
-                                                    style={`--delay: ${techIndex * 50}ms;`}
-                                                    title={tech.title}
-                                                >
-                                                    <Image
-                                                        src={tech.icon}
-                                                        alt={`TechIcon ${tech.title}`}
-                                                        width={18}
-                                                        height={18}
-                                                        loading="lazy"
-                                                        class="opacity-80 group-hover:opacity-100 transition-opacity duration-300"
-                                                    />
-                                                </div>
-                                            ))}
+                                    {/* Tech stack or live domain footer */}
+                                    {project.Tech.length > 0 ? (
+                                        <div class="flex items-center gap-2 mt-4 pt-4 border-t border-white/5">
+                                            <div class="flex items-center -space-x-1">
+                                                {project.Tech.slice(0, 5).map((tech, techIndex) => (
+                                                    <div 
+                                                        class="tech-icon relative w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center transform transition-all duration-300 hover:scale-125 hover:z-10 hover:bg-white/10"
+                                                        style={`--delay: ${techIndex * 50}ms;`}
+                                                        title={tech.title}
+                                                    >
+                                                        <Image
+                                                            src={tech.icon}
+                                                            alt={`TechIcon ${tech.title}`}
+                                                            width={18}
+                                                            height={18}
+                                                            loading="lazy"
+                                                            class="opacity-80 group-hover:opacity-100 transition-opacity duration-300"
+                                                        />
+                                                    </div>
+                                                ))}
+                                            </div>
+                                            {project.Tech.length > 5 && (
+                                                <span class="text-xs text-white/40 ml-2">+{project.Tech.length - 5} more</span>
+                                            )}
                                         </div>
-                                        {project.Tech.length > 5 && (
-                                            <span class="text-xs text-white/40 ml-2">+{project.Tech.length - 5} more</span>
-                                        )}
-                                    </div>
+                                    ) : (
+                                        <div class="flex items-center justify-between gap-2 mt-4 pt-4 border-t border-white/5">
+                                            <span class="text-xs text-white/50 truncate">
+                                                {new URL(project.Link).hostname.replace(/^www\./, "")}
+                                            </span>
+                                            <a
+                                                href={project.Link}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                                class="inline-flex items-center gap-1.5 text-xs font-medium transition-colors duration-300 hover:underline"
+                                                style={`color: ${project.Theme};`}
+                                            >
+                                                <span>Visit Live</span>
+                                                <ExternalLinkIcon size={12} />
+                                            </a>
+                                        </div>
+                                    )}
                                 </div>
                             </div>
                         </div>
@@ -209,8 +229,9 @@ const { ProjectsList } = await ProjectInfo;
 </style>
 
 <script is:inline>
-    // 3D Tilt Effect
+    // 3D Tilt Effect (desktop fine pointers only)
     document.addEventListener('DOMContentLoaded', () => {
+        if (!window.matchMedia('(pointer: fine)').matches) return;
         const cards = document.querySelectorAll('.project-card');
         
         cards.forEach(card => {

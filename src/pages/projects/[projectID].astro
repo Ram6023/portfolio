@@ -39,62 +39,74 @@ if (!project) return Astro.redirect("/404");
     </div>
 
     <div class="flex_center flex-col gap-4 py-4">
-        <Image
-            src={project.Logo}
-            alt={`${project.Name}_Image`}
-            class="Fade_Up"
-            width={100}
-            height={100}
-            loading="eager"
-        />
+        {
+            project.Logo && (
+                <Image
+                    src={project.Logo}
+                    alt={`${project.Name}_Image`}
+                    class="Fade_Up"
+                    width={100}
+                    height={100}
+                    loading="eager"
+                />
+            )
+        }
         <h1
             class="Fade_Up font-ubuntu text-[1.6em] md:text-[1.8em] tracking-wider md:tracking-[0.2em] text-center"
         >
             {project.Name}
         </h1>
 
-        <div class="w-full flex_center gap-4">
-            {
-                project?.Tech?.map((tech, index) => {
-                    return (
-                        <Image
-                            src={tech.icon}
-                            alt={`TechIcon_${index}`}
-                            width={28}
-                            height={28}
-                            class="Fade_Stagger"
-                            loading="eager"
-                        />
-                    );
-                })
-            }
-        </div>
+        {
+            project?.Tech?.length > 0 && (
+                <div class="w-full flex_center gap-4">
+                    {
+                        project.Tech.map((tech, index) => {
+                            return (
+                                <Image
+                                    src={tech.icon}
+                                    alt={`TechIcon_${index}`}
+                                    width={28}
+                                    height={28}
+                                    class="Fade_Stagger"
+                                    loading="eager"
+                                />
+                            );
+                        })
+                    }
+                </div>
+            )
+        }
 
-        <div class="flex_center gap-4 text-[1em]">
-            <a
-                href={project.Source}
-                target="_blank"
-                rel="author"
-                class="Fade_Stagger flex_center gap-2 bg-LinkBtnGradient px-4 py-2 rounded"
-            >
-                <svg
-                    stroke="currentColor"
-                    fill="currentColor"
-                    stroke-width="0"
-                    viewBox="0 0 16 16"
-                    color="#fff"
-                    height="24"
-                    width="24"
-                    xmlns="http://www.w3.org/2000/svg"
-                    style="color: var(--heroSocialColor);"
-                >
-                    <path
-                        d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"
+        <div class="flex_center flex-wrap gap-3 sm:gap-4 text-[0.95em] sm:text-[1em]">
+            {
+                project.Source && (
+                    <a
+                        href={project.Source}
+                        target="_blank"
+                        rel="author"
+                        class="Fade_Stagger flex_center gap-2 bg-LinkBtnGradient px-4 py-2 rounded"
                     >
-                    </path>
-                </svg>
-                <span>Source Code</span>
-            </a>
+                        <svg
+                            stroke="currentColor"
+                            fill="currentColor"
+                            stroke-width="0"
+                            viewBox="0 0 16 16"
+                            color="#fff"
+                            height="24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                            style="color: var(--heroSocialColor);"
+                        >
+                            <path
+                                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"
+                            >
+                            </path>
+                        </svg>
+                        <span>Source Code</span>
+                    </a>
+                )
+            }
             <a
                 href={project.Link}
                 target="_blank"
@@ -111,13 +123,13 @@ if (!project) return Astro.redirect("/404");
         About the project.
     </h2>
     <div
-        class="flex justify-center items-center xl:items-start flex-col xl:flex-row gap-4 py-10"
+        class={`flex justify-center items-center xl:items-start flex-col xl:flex-row gap-6 sm:gap-4 py-6 sm:py-10 ${project.features?.length === 0 && project.Tech?.length === 0 ? "mb-36 sm:mb-56 lg:mb-96 4xl:mb-[30rem]" : ""}`}
     >
         <Image
-            src={project.Mockup}
+            src={project.Mockup ?? project.Shot}
             alt={`${project.Name}_Mockup_Image`}
             width={600}
-            class="Fade_Up"
+            class="Fade_Up w-full max-w-[600px] h-auto rounded-xl"
             loading="eager"
         />
         <div class="Fade_Up flex_center flex-col gap-4">
@@ -162,52 +174,62 @@ if (!project) return Astro.redirect("/404");
                 )
             }
 
-            <p class="w-full text-justify text-[1.1em] mt-4 px-4 indent-12">
+            <p class="w-full text-left sm:text-justify text-base sm:text-[1.1em] mt-4 px-2 sm:px-4 sm:indent-12">
                 {project.Desc}
             </p>
         </div>
     </div>
 
-    <SectionTitle title="Features" color="primary">
-        <div
-            class="grid grid-cols-1 md:grid-cols-2 gap-y-4 md:gap-y-6 md:gap-x-10 md:mx-4"
-        >
-            {
-                project.features.map((items) => (
-                    <div class="Fade_Up p-2 md:p-4 text-center md:text-start flex flex-col gap-3 border border-primaryLiteAlt sm:border-transparent hover:border-primaryLiteAlt bg-skillGradientAlt rounded-md transition-colors duration-200">
-                        <span class="font-ubuntu text-[1.125em]">
-                            {items.title}
-                        </span>
-                        <p class="md:pl-8 text-center md:text-justify">
-                            {items.description}
-                        </p>
-                    </div>
-                ))
-            }
-        </div>
-    </SectionTitle>
-
-    <CenterTitle title="Tech Stack" color="secondary" />
-    <div
-        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 p-2 mb-96 4xl:mb-[30rem]"
-    >
-        {
-            project.Tech.map((tech) => (
-                <div class="Fade_Stagger flex_center flex-col gap-4 p-4 border border-secondaryLiteAlt sm:border-transparent hover:border-secondaryLiteAlt bg-skillGradientAlt rounded-md transition-colors duration-200">
-                    <div class="flex_center gap-4">
-                        <Image
-                            src={tech.icon}
-                            alt={tech.title}
-                            width={40}
-                            height={40}
-                        />
-                        <span class="text-[1.2em]">{tech.title}</span>
-                    </div>
-                    <p class="text-center">{tech.description}</p>
+    {
+        project.features?.length > 0 && (
+            <SectionTitle title="Features" color="primary">
+                <div
+                    class={`grid grid-cols-1 md:grid-cols-2 gap-y-4 md:gap-y-6 md:gap-x-10 md:mx-4 ${project.Tech?.length === 0 ? "mb-36 sm:mb-56 lg:mb-96 4xl:mb-[30rem]" : ""}`}
+                >
+                    {
+                        project.features.map((items) => (
+                            <div class="Fade_Up p-2 md:p-4 text-center md:text-start flex flex-col gap-3 border border-primaryLiteAlt sm:border-transparent hover:border-primaryLiteAlt bg-skillGradientAlt rounded-md transition-colors duration-200">
+                                <span class="font-ubuntu text-[1.125em]">
+                                    {items.title}
+                                </span>
+                                <p class="md:pl-8 text-center md:text-justify">
+                                    {items.description}
+                                </p>
+                            </div>
+                        ))
+                    }
                 </div>
-            ))
-        }
-    </div>
+            </SectionTitle>
+        )
+    }
+
+    {
+        project.Tech?.length > 0 && (
+            <>
+                <CenterTitle title="Tech Stack" color="secondary" />
+                <div
+                    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 p-2 mb-36 sm:mb-56 lg:mb-96 4xl:mb-[30rem]"
+                >
+                    {
+                        project.Tech.map((tech) => (
+                            <div class="Fade_Stagger flex_center flex-col gap-4 p-4 border border-secondaryLiteAlt sm:border-transparent hover:border-secondaryLiteAlt bg-skillGradientAlt rounded-md transition-colors duration-200">
+                                <div class="flex_center gap-4">
+                                    <Image
+                                        src={tech.icon}
+                                        alt={tech.title}
+                                        width={40}
+                                        height={40}
+                                    />
+                                    <span class="text-[1.2em]">{tech.title}</span>
+                                </div>
+                                <p class="text-center">{tech.description}</p>
+                            </div>
+                        ))
+                    }
+                </div>
+            </>
+        )
+    }
 </ProjectLayout>
 
 <script is:inline type="module">

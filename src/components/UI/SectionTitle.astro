@@ -11,9 +11,9 @@ const { title, color, className }: Props = Astro.props;
     <div
         class={`Fade_Up Title-Tag Title_Line relative flex items-center open ${color}`}
     >
-        <span class="text-[1.5em]">{"<"}</span>
-        <p class="text-[1.6em]">{title}</p>
-        <span class="text-[1.5em]">{">"}</span>
+        <span class="text-[1.25em] sm:text-[1.5em]">{"<"}</span>
+        <p class="text-[1.35em] sm:text-[1.6em]">{title}</p>
+        <span class="text-[1.25em] sm:text-[1.5em]">{">"}</span>
     </div>
 
     <slot />
@@ -21,8 +21,8 @@ const { title, color, className }: Props = Astro.props;
     <div
         class={`Fade_Up Title-Tag Title_Line relative flex items-center close ${color}`}
     >
-        <span class="text-[1.5em]">{"</"}</span>
-        <p class="text-[1.4em]">{title}</p>
-        <span class="text-[1.5em]">{">"}</span>
+        <span class="text-[1.25em] sm:text-[1.5em]">{"</"}</span>
+        <p class="text-[1.2em] sm:text-[1.4em]">{title}</p>
+        <span class="text-[1.25em] sm:text-[1.5em]">{">"}</span>
     </div>
 </div>

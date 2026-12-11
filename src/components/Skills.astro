@@ -1,47 +1,22 @@
 ---
-import { CenterTitle, SkillTitle, SkillGrid } from "./UI";
-import {
-    FrontendStack,
-    BackendStack,
-    ProgrammingStack,
-    ToolsStack,
-} from "../utils/SkillStack";
+import { CenterTitle } from "./UI";
+import { TechStackInteractive } from "./Preact";
+import { AllSkills } from "../utils/SkillStack";
+
+const serializedSkills = AllSkills.map((skill) => ({
+    id: skill.id,
+    name: skill.name,
+    iconSrc: skill.icon.src,
+    link: skill.link,
+    category: skill.category,
+    role: skill.role,
+    description: skill.description,
+    accent: skill.accent,
+}));
 ---
 
-<section id="skills" class="w-full min-h-screen px-6 py-4 pt-14 bg-background">
+<section id="skills" class="w-full lg:min-h-screen px-4 sm:px-6 py-8 sm:py-4 pt-14 bg-background overflow-x-clip">
     <CenterTitle title="Tech Stack" color="primary" />
 
-    <div
-        class="Fade_Up flex justify-center items-start flex-col lg:flex-row gap-2"
-    >
-        <div
-            class="Fade_Up flex_center flex-col gap-4 py-4 xs:p-4 w-full h-full"
-        >
-            <SkillTitle title="Front-End" color="primary" />
-            <SkillGrid stack={FrontendStack} />
-        </div>
-
-        <div
-            class="Fade_Up flex_center flex-col gap-4 py-4 xs:p-4 w-full h-full"
-        >
-            <SkillTitle title="Back-End" color="primary" />
-            <SkillGrid stack={BackendStack} />
-        </div>
-    </div>
-
-    <div class="flex justify-center items-start flex-col lg:flex-row gap-2">
-        <div
-            class="Fade_Up flex_center flex-col gap-4 py-4 xs:p-4 w-full h-full"
-        >
-            <SkillTitle title="Programming" color="primary" />
-            <SkillGrid stack={ProgrammingStack} />
-        </div>
-
-        <div
-            class="Fade_Up flex_center flex-col gap-4 py-4 xs:p-4 w-full h-full"
-        >
-            <SkillTitle title="Tech & Tools" color="primary" />
-            <SkillGrid stack={ToolsStack} />
-        </div>
-    </div>
+    <TechStackInteractive client:visible skills={serializedSkills} />
 </section>

@@ -42,7 +42,7 @@ import { Download } from "lucide-preact";
         </div>
 
         <div class="MobileHeader_Nav flex_center">
-            <a href="#projects">Projects</a>
+            <a href="#projects">My Works</a>
         </div>
 
         <div class="MobileHeader_Nav flex_center">
@@ -52,7 +52,7 @@ import { Download } from "lucide-preact";
         <div class="MobileHeader_Nav flex_center">
             <a
                 class="MobileHeader_ActionBtn flex_center"
-                href="/Resume_Sriram_Vissakoti.html"
+                href="/Sriram_Vissakoti_Resume.pdf"
                 target="_blank"
             >
                 <div class="flex_center gap-4">
@@ -120,7 +120,7 @@ import { Download } from "lucide-preact";
     // Set Active class on section scroll
     const handleScroll = () => {
         for (const [linkHref, section] of Object.entries(sectionsList)) {
-            if (!section) return;
+            if (!section) continue;
 
             const rect = section.getBoundingClientRect();
             const link = document.querySelector(

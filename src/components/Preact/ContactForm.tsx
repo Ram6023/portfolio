@@ -5,21 +5,25 @@ type StatusType = {
     message: string
 }
 
+const TARGET_EMAIL = "sriramnaidu799@gmail.com";
+
 const ContactForm = () => {
     const [mailStatus, setMailStatus] = useState<StatusType>({ status: 'idle', message: "" })
     const [isLoading, setisLoading] = useState<boolean>(false)
 
     const NameRef = useRef<HTMLInputElement>(null)
     const EmailRef = useRef<HTMLInputElement>(null)
+    const WhatsappRef = useRef<HTMLInputElement>(null)
     const MessageRef = useRef<HTMLTextAreaElement>(null)
 
     const HandleFormSubmit = async (e: SubmitEvent) => {
         e.preventDefault();
 
-        if (!NameRef.current || !EmailRef.current || !MessageRef.current) return
+        if (!NameRef.current || !EmailRef.current || !WhatsappRef.current || !MessageRef.current) return
 
         const name = NameRef.current.value;
         const email = EmailRef.current.value;
+        const whatsapp = WhatsappRef.current.value.trim();
         const message = MessageRef.current.value;
 
         // Simple validation
@@ -29,38 +33,63 @@ const ContactForm = () => {
             return
         }
 
+        const whatsappDigits = whatsapp.replace(/\D/g, "");
+        if (whatsappDigits.length < 7 || whatsappDigits.length > 15) {
+            setMailStatus({ status: 'error', message: '📱 Invalid WhatsApp Number!' })
+            return
+        }
+
         setisLoading(true)
         setMailStatus({ status: 'idle', message: "" })
 
         try {
             const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY;
 
-            if (!accessKey) {
-                throw new Error("Missing Web3Forms Access Key. Please check your .env file.")
+            let response: Response;
+            if (accessKey && accessKey !== "your_access_key_here") {
+                response = await fetch("https://api.web3forms.com/submit", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Accept: "application/json",
+                    },
+                    body: JSON.stringify({
+                        access_key: accessKey,
+                        name,
+                        email,
+                        whatsapp,
+                        message,
+                        subject: `New Message from Portfolio: ${name}`,
+                        from_name: "Portfolio Contact Bot",
+                    }),
+                });
+            } else {
+                response = await fetch(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Accept: "application/json",
+                    },
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        whatsapp,
+                        message,
+                        _subject: `New Message from Portfolio: ${name}`,
+                        _replyto: email,
+                        _template: "table",
+                    }),
+                });
             }
 
-            const response = await fetch("https://api.web3forms.com/submit", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    Accept: "application/json",
-                },
-                body: JSON.stringify({
-                    access_key: accessKey,
-                    name: name,
-                    email: email,
-                    message: message,
-                    subject: `New Message from Portfolio: ${name}`,
-                    from_name: "Portfolio Contact Bot",
-                }),
-            });
-
             const result = await response.json();
+            const isSuccess = result.success === true || result.success === "true";
 
-            if (result.success) {
+            if (response.ok && isSuccess) {
                 setMailStatus({ status: 'success', message: "👍 Message Sent!" })
                 NameRef.current.value = ""
                 EmailRef.current.value = ""
+                WhatsappRef.current.value = ""
                 MessageRef.current.value = ""
             } else {
                 throw new Error(result.message || "😵 Message not Sent")
@@ -108,6 +137,22 @@ const ContactForm = () => {
                     ref={EmailRef} />
             </label>
             <label
+                htmlFor="whatsapp"
+                className="noCustomCursor w-full h-fit flex justify-center items-start flex-col px-1 py-2"
+            >
+                WhatsApp Number
+                <input
+                    type="tel"
+                    id="whatsapp"
+                    name="whatsapp"
+                    inputMode="tel"
+                    placeholder="Enter your WhatsApp Number"
+                    className="w-full p-2 mt-1 rounded-md border-none outline-none bg-background text-foreground"
+                    autoComplete='tel'
+                    required
+                    ref={WhatsappRef} />
+            </label>
+            <label
                 htmlFor="message"
                 className="noCustomCursor w-full h-fit flex justify-center items-start flex-col px-1 py-2"
             >
@@ -122,7 +167,7 @@ const ContactForm = () => {
                     ref={MessageRef} />
             </label>
 
-            <div className="w-full flex justify-start items-center gap-4">
+            <div className="w-full flex flex-wrap justify-start items-center gap-4">
                 <button
                     className="flex_center gap-4 border-none bg-background text-foreground outline outline-1 outline-white/20 my-1 mx-2 py-2 px-6 lg:px-20 rounded-md transition-all hover:bg-white/10"
                     type="submit"
