@@ -1,5 +1,6 @@
 ---
 import { Download } from "lucide-preact";
+import { LiquidGlassButton } from "./apple-tahoe-liquid-glass-button";
 // import ThemeButton from "./ThemeButton.astro";
 ---
 
@@ -21,16 +22,24 @@ import { Download } from "lucide-preact";
         <div class="flex_center gap-4">
             <!-- <ThemeButton className="Fade_Down" /> -->
 
-            <a
-                class="Fade_Down Header_ActionBtn"
-                href="/Sriram_Vissakoti_Resume.pdf"
-                target="_blank"
-            >
-                <div class="flex_center gap-2">
-                    <p>Resume</p>
-                    <Download size={18} />
-                </div>
-            </a>
+            <div class="Fade_Down">
+                <LiquidGlassButton
+                    client:load
+                    href="/Sriram_Vissakoti_Resume.pdf"
+                    target="_blank"
+                    interactive
+                    appearance="dark"
+                    material="regular"
+                    tint="#7c3aed"
+                    size="sm"
+                    className="px-5 py-2 text-sm font-medium text-white"
+                >
+                    <span class="inline-flex items-center gap-2">
+                        <span>Resume</span>
+                        <Download size={18} />
+                    </span>
+                </LiquidGlassButton>
+            </div>
         </div>
     </div>
 </header>

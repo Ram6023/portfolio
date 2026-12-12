@@ -30,6 +30,7 @@
     "astro-compress": "^2.3.7",
     "astro-font": "^1.0.0",
     "astro-seo": "^0.8.4",
+    "class-variance-authority": "^0.7.1",
     "gsap": "^3.12.7",
     "lucide-preact": "^0.486.0",
     "preact": "^10.26.4",

@@ -1,0 +1,26 @@
+---
+import { RibbonType } from "./Preact";
+
+const taglines = [
+	"BUILDING DIGITAL EXPERIENCES",
+	"CODE WITH PURPOSE",
+	"FROM CONCEPT TO CREATION",
+	"TURN VISION INTO REALITY",
+];
+---
+
+<section
+	id="tagline-ribbon"
+	aria-label="Developer Taglines"
+	class="w-full relative overflow-hidden py-2 sm:py-4 bg-background select-none"
+>
+	<p class="sr-only">
+		BUILDING DIGITAL EXPERIENCES • CODE WITH PURPOSE • FROM CONCEPT TO CREATION • TURN VISION INTO REALITY
+	</p>
+	<RibbonType
+		client:load
+		taglines={taglines}
+		separator="  •  "
+		colors={["#dc2626", "#ffffff"]}
+	/>
+</section>

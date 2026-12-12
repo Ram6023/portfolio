@@ -1,4 +1,5 @@
 import { useState, useRef } from 'preact/hooks'
+import { LiquidGlassButton } from '../UI/apple-tahoe-liquid-glass-button'
 
 type StatusType = {
     status: 'idle' | 'success' | 'error',
@@ -168,8 +169,13 @@ const ContactForm = () => {
             </label>
 
             <div className="w-full flex flex-wrap justify-start items-center gap-4">
-                <button
-                    className="flex_center gap-4 border-none bg-background text-foreground outline outline-1 outline-white/20 my-1 mx-2 py-2 px-6 lg:px-20 rounded-md transition-all hover:bg-white/10"
+                <LiquidGlassButton
+                    interactive
+                    appearance="dark"
+                    material="regular"
+                    tint="#7c3aed"
+                    size="sm"
+                    className="my-1 mx-2 py-2.5 px-8 lg:px-20 text-sm font-medium text-white disabled:opacity-60 disabled:cursor-not-allowed"
                     type="submit"
                     disabled={isLoading}
                 >
@@ -177,16 +183,16 @@ const ContactForm = () => {
                         isLoading ? (
                             <>
                                 <span>Sending</span>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-loader-2 animate-spin"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-loader-2 animate-spin"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>
                             </>
                         ) : (
                             <>
                                 <span>Submit</span>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-send-horizontal"><path d="m3 3 3 9-3 9 19-9Z" /><path d="M6 12h16" /></svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-send-horizontal"><path d="m3 3 3 9-3 9 19-9Z" /><path d="M6 12h16" /></svg>
                             </>
                         )
                     }
-                </button>
+                </LiquidGlassButton>
                 <span className={mailStatus.status === 'error' ? 'text-red-400' : 'text-green-400'}>
                     {mailStatus.message}
                 </span>

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import type { SkillCategory } from "../../utils/SkillStack";
+import { LiquidGlassButton } from "../UI/apple-tahoe-liquid-glass-button";
 
 export type SerializedSkill = {
     id: string;
@@ -478,11 +479,16 @@ const TechStackInteractive = ({ skills }: Props) => {
                                 </span>
                                 <div class="flex flex-wrap gap-1.5">
                                     {relatedSkills.map((rel) => (
-                                        <button
+                                        <LiquidGlassButton
                                             key={rel.id}
                                             type="button"
                                             onClick={() => setPinnedId(rel.id)}
-                                            class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg text-[11px] bg-white/[0.05] text-white/80 hover:text-white hover:bg-white/10 transition-colors"
+                                            interactive
+                                            appearance="dark"
+                                            material="clear"
+                                            size="sm"
+                                            refraction={6}
+                                            className="px-2.5 py-1 rounded-lg text-[11px] font-normal text-white/85"
                                         >
                                             <img
                                                 src={rel.iconSrc}
@@ -492,7 +498,7 @@ const TechStackInteractive = ({ skills }: Props) => {
                                                 class="w-3 h-3 object-contain"
                                             />
                                             <span>{rel.name}</span>
-                                        </button>
+                                        </LiquidGlassButton>
                                     ))}
                                 </div>
                             </div>
@@ -500,32 +506,38 @@ const TechStackInteractive = ({ skills }: Props) => {
 
                         <div class="pt-2 flex items-center justify-between gap-2">
                             {pinnedId ? (
-                                <button
+                                <LiquidGlassButton
                                     type="button"
                                     onClick={() => setPinnedId(null)}
-                                    class="text-[11px] text-white/60 hover:text-white transition-colors"
+                                    interactive
+                                    appearance="dark"
+                                    material="clear"
+                                    size="sm"
+                                    refraction={8}
+                                    className="px-3 py-1.5 text-[11px] text-white/75"
                                 >
                                     Resume Auto-Focus ↻
-                                </button>
+                                </LiquidGlassButton>
                             ) : (
                                 <span class="text-[11px] text-white/45">
                                     Move cursor or drag 360°
                                 </span>
                             )}
 
-                            <a
+                            <LiquidGlassButton
                                 href={activeSkill.link}
                                 target="_blank"
                                 rel="noreferrer"
-                                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-white transition-transform duration-200 hover:scale-[1.03]"
-                                style={{
-                                    background: `${activeSkill.accent}2B`,
-                                    boxShadow: `inset 0 0 0 1px ${activeSkill.accent}66`,
-                                }}
+                                interactive
+                                appearance="dark"
+                                material="regular"
+                                tint={/^#[\da-f]{6}$/i.test(activeSkill.accent) ? activeSkill.accent : undefined}
+                                size="sm"
+                                className="px-4 py-1.5 text-xs sm:text-sm font-medium text-white"
                             >
                                 <span>Official Docs</span>
                                 <span aria-hidden="true">↗</span>
-                            </a>
+                            </LiquidGlassButton>
                         </div>
                     </div>
                 </aside>
